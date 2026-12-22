@@ -131,6 +131,7 @@
     "projectPhoto": "Project photo",
     "logo": "{{company}} logo",
     "architecturePlaceholder": "Placeholder — add the architecture diagram here",
+    "dashboardImage": "{{title}} — page {{page}} of {{total}}",
     "architectureImage": "{{title}} — {{company}}",
     "architectureDiagram": "Placeholder for the {{title}} architecture diagram at {{company}}",
     "entries": {
@@ -171,7 +172,31 @@
         ],
         "architecture": {
           "ocr": "OCR pipeline architecture",
-          "etl": "ETL pipeline architecture"
+          "etl": "ETL pipeline architecture",
+          "dashboard": "Power BI dashboard — Covid-19",
+          "diamonds": "Power BI dashboard — Diamonds"
+        },
+        "analysis": {
+          "covid": [
+            [
+              "<strong>Data:</strong> overview built from Johns Hopkins University data (January – July 2020, 187 countries and territories).",
+              "<strong>Key figures:</strong> <strong>16.5 million</strong> confirmed cases, <strong>654,000</strong> deaths and a global case fatality rate of <strong>4.0%</strong>. The Americas account for 54% of cases, and deaths rose fivefold between March and April.",
+              "<strong>DAX measure:</strong> the dataset is cumulative day after day, so a simple sum gives wrong figures. I wrote a measure that takes the <strong>last value of each period</strong>."
+            ],
+            [
+              "<strong>Dynamics:</strong> the epidemic was still accelerating at the end of July, with more than <strong>250,000 new cases a day</strong>, driven by the Americas and South-East Asia.",
+              "<strong>Fatality rate:</strong> Europe has the highest rate (<strong>6.4%</strong>, against 4.0% worldwide). It also depends on testing: the less a country tests, the higher it appears.",
+              "<strong>Data quality:</strong> while checking the data, I found that the <strong>United Kingdom</strong> did not report recoveries."
+            ]
+          ],
+          "diamonds": [
+            [
+              "<strong>Cut paradox:</strong> across 53,940 diamonds, the “Ideal” cut, the best one, costs <strong>$3,458</strong> on average, against <strong>$4,584</strong> for “Premium”. The reason: these diamonds are also the smallest (0.70 carat against 0.89).",
+              "<strong>Weight:</strong> by far the main price driver (correlation of <strong>0.92</strong>). The average price goes from $0.8k under 0.5 carat to <strong>$14.8k</strong> above 2 carats, with price steps at round weights (1, 1.5 and 2 carats).",
+              "<strong>Colour and clarity:</strong> at equal weight (1 carat), they move the price from $2.2k to $15.9k, <strong>seven times more</strong>.",
+              "<strong>Takeaway:</strong> a raw average can mislead. To compare, reason <strong>at equal characteristics</strong>."
+            ]
+          ]
         },
         "contract": "Internship"
       }

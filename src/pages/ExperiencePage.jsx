@@ -58,6 +58,18 @@ const experiences = [
         titleKey: "architecture.etl",
         image: "/imgexperience/etl.svg",
       },
+      {
+        afterHighlight: 2,
+        titleKey: "architecture.dashboard",
+        captionsKey: "analysis.covid",
+        images: ["/imgexperience/covid_p1.jpg", "/imgexperience/covid_p2.jpg"],
+      },
+      {
+        afterHighlight: 2,
+        titleKey: "architecture.diamonds",
+        captionsKey: "analysis.diamonds",
+        images: ["/imgexperience/diamonds.jpg"],
+      },
     ],
   },
 ];
@@ -205,6 +217,15 @@ export function ExperiencePage() {
                                     `experience.entries.${experience.id}.${section.titleKey}`,
                                   )}
                                   image={section.image}
+                                  images={section.images}
+                                  captions={
+                                    section.captionsKey
+                                      ? t(
+                                          `experience.entries.${experience.id}.${section.captionsKey}`,
+                                          { returnObjects: true },
+                                        )
+                                      : undefined
+                                  }
                                 />
                               </li>
                             ))}
@@ -367,7 +388,7 @@ export function ExperiencePage() {
   );
 }
 
-function ArchitecturePlaceholder({ company, title, image }) {
+function ArchitecturePlaceholder({ company, title, image, images, captions }) {
   const { t } = useTranslation();
 
   return (
@@ -376,7 +397,44 @@ function ArchitecturePlaceholder({ company, title, image }) {
         <Workflow className="h-4 w-4 text-slate-600" />
         {title}
       </div>
-      {image ? (
+      {images ? (
+        <div className="mt-3 space-y-5">
+          {images.map((src, index) => (
+            <figure key={src}>
+              <img
+                src={src}
+                alt={t("experience.dashboardImage", {
+                  title,
+                  page: index + 1,
+                  total: images.length,
+                })}
+                loading="lazy"
+                className="h-auto w-full rounded-lg border border-slate-200 bg-white object-contain"
+              />
+              {Array.isArray(captions?.[index]) && (
+                <figcaption>
+                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-600">
+                    {captions[index].map((point) => (
+                      <li key={point} className="flex gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-600"
+                        />
+                        <span>
+                          <Trans
+                            defaults={point}
+                            components={{ strong: <strong />, em: <em /> }}
+                          />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+      ) : image ? (
         <img
           src={image}
           alt={t("experience.architectureImage", { title, company })}

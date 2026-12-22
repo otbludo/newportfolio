@@ -131,6 +131,7 @@
     "projectPhoto": "Photo du projet",
     "logo": "Logo {{company}}",
     "architecturePlaceholder": "Espace réservé — ajoutez ici le schéma d’architecture",
+    "dashboardImage": "{{title}} — page {{page}} sur {{total}}",
     "architectureImage": "{{title}} — {{company}}",
     "architectureDiagram": "Emplacement réservé au schéma d’architecture {{title}} {{company}}",
     "entries": {
@@ -171,7 +172,31 @@
         ],
         "architecture": {
           "ocr": "Architecture du pipeline OCR",
-          "etl": "Architecture du pipeline ETL"
+          "etl": "Architecture du pipeline ETL",
+          "dashboard": "Dashboard Power BI — Covid-19",
+          "diamonds": "Dashboard Power BI — Diamants"
+        },
+        "analysis": {
+          "covid": [
+            [
+              "<strong>Données :</strong> vue d’ensemble construite à partir des données de l’université Johns Hopkins (janvier – juillet 2020, 187 pays et territoires).",
+              "<strong>Chiffres clés :</strong> <strong>16,5 millions</strong> de cas confirmés, <strong>654 000</strong> décès et une létalité mondiale de <strong>4,0 %</strong>. Les Amériques concentrent 54 % des cas, et les décès ont été multipliés par 5 entre mars et avril.",
+              "<strong>Mesure DAX :</strong> le jeu de données est cumulé jour après jour, une simple somme donne donc des chiffres faux. J’ai écrit une mesure qui prend la <strong>dernière valeur de chaque période</strong>."
+            ],
+            [
+              "<strong>Dynamique :</strong> l’épidémie accélère encore fin juillet, avec plus de <strong>250 000 nouveaux cas par jour</strong>, portée par les Amériques et l’Asie du Sud-Est.",
+              "<strong>Létalité :</strong> l’Europe a la létalité la plus élevée (<strong>6,4 %</strong>, contre 4,0 % dans le monde). Elle dépend aussi du dépistage : moins un pays teste, plus elle paraît élevée.",
+              "<strong>Qualité des données :</strong> en vérifiant les données, j’ai repéré que le <strong>Royaume-Uni</strong> ne publiait pas ses guérisons."
+            ]
+          ],
+          "diamonds": [
+            [
+              "<strong>Paradoxe de la taille :</strong> sur 53 940 diamants, la taille « Ideal », la meilleure, coûte en moyenne <strong>3 458 $</strong>, contre <strong>4 584 $</strong> pour « Premium ». L’explication : ces diamants sont aussi les plus petits (0,70 carat contre 0,89).",
+              "<strong>Poids :</strong> premier facteur de prix (corrélation de <strong>0,92</strong>). Le prix moyen passe de 0,8 k$ sous 0,5 carat à <strong>14,8 k$</strong> au-delà de 2 carats, avec des paliers aux poids ronds (1, 1,5 et 2 carats).",
+              "<strong>Couleur et pureté :</strong> à poids égal (1 carat), elles font varier le prix de 2,2 k$ à 15,9 k$, soit <strong>7 fois plus</strong>.",
+              "<strong>À retenir :</strong> une moyenne brute peut tromper. Pour comparer, il faut raisonner <strong>à caractéristiques égales</strong>."
+            ]
+          ]
         },
         "contract": "Stage"
       }
